@@ -1,35 +1,68 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Link, Routes, Route, Outlet } from "react-router-dom";
+import { useContext } from "react";
+import { ThemeContext } from "./context/ThemeContext.tsx";
+import Dashboard from "./pages/Dashboard.tsx";
+import Logs from "./pages/Logs.tsx";
 
-function App() {
-  const [count, setCount] = useState(0)
+function AppShell() {
+  const { theme, toggle } = useContext(ThemeContext);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "200px 1fr",
+        minHeight: "100vh",
+      }}
+    >
+      <aside
+        style={{
+          borderRight: "1px solid var(--border)",
+          padding: 16,
+          background: "var(--panel)",
+        }}
+      >
+        <h1 style={{ fontSize: 18, marginBottom: 12 }}>Ops Dashboard</h1>
+        <nav style={{ display: "grid", gap: 8 }}>
+          <Link to="/">Dashboard</Link>
+          <Link to="/logs">Logs</Link>
+        </nav>
+      </aside>
+      <main style={{ padding: 16 }}>
+        <header
+          style={{
+            display: "flex",
+            justifyContent: "flex-end",
+            marginBottom: 12,
+          }}
+        >
+          <button
+            onClick={toggle}
+            style={{
+              border: "1px solid var(--border)",
+              background: "var(--panel)",
+              padding: "6px 10px",
+              borderRadius: 6,
+            }}
+            aria-label="Toggle theme"
+            title={`Current: ${theme}`}
+          >
+            {theme === "light" ? "🌙 Dark" : "☀️ Light"}
+          </button>
+        </header>
+        <Outlet />
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<AppShell />}>
+        <Route index element={<Dashboard />} />
+        <Route path="logs" element={<Logs />} />
+      </Route>
+    </Routes>
+  );
+}

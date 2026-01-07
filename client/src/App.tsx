@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { ThemeContext } from "./context/ThemeContext.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
 import Logs from "./pages/Logs.tsx";
+import Alerts from "./pages/Alerts.tsx"
 
 function AppShell() {
   const { theme, toggle } = useContext(ThemeContext);
@@ -26,6 +27,7 @@ function AppShell() {
         <nav style={{ display: "grid", gap: 8 }}>
           <Link to="/">Dashboard</Link>
           <Link to="/logs">Logs</Link>
+          <Link to="/alerts">Alerts</Link>
         </nav>
       </aside>
       <main style={{ padding: 16 }}>
@@ -62,6 +64,7 @@ export default function App() {
       <Route element={<AppShell />}>
         <Route index element={<Dashboard />} />
         <Route path="logs" element={<Logs />} />
+        <Route path="alerts" element={<Alerts />} />
       </Route>
     </Routes>
   );

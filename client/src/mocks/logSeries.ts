@@ -1,0 +1,86 @@
+export type EndpointSeries = {
+  id: string;
+  name: string;
+  unit: "requests" | "users";
+  data: Array<{
+    date: string;
+    count: number;
+  }>;
+};
+
+export const MOCK_ENDPOINT_SERIES: EndpointSeries[] = [
+  {
+    id: "/users/restart/eu/ro",
+    name: "Users Restart Romania",
+    unit: "users",
+    data: [
+      { date: "2025-12-08", count: 12 },
+      { date: "2025-12-09", count: 9 },
+      { date: "2025-12-10", count: 0 },
+      { date: "2025-12-11", count: 0 },
+      { date: "2025-12-12", count: 0 },
+      { date: "2025-12-13", count: 0 },
+      { date: "2025-12-14", count: 390 },
+      { date: "2025-12-15", count: 720 },
+      { date: "2025-12-16", count: 680 },
+      { date: "2025-12-17", count: 810 },
+      { date: "2025-12-18", count: 760 },
+      { date: "2025-12-19", count: 900 },
+      { date: "2025-12-20", count: 850 },
+      { date: "2025-12-21", count: 640 },
+      { date: "2025-12-22", count: 710 },
+      { date: "2025-12-23", count: 0 },
+      { date: "2025-12-24", count: 0 },
+      { date: "2025-12-25", count: 0 },
+      { date: "2025-12-26", count: 0 },
+      { date: "2025-12-27", count: 0 },
+      { date: "2025-12-28", count: 0 },
+      { date: "2025-12-29", count: 0 },
+      { date: "2025-12-30", count: 0 },
+      { date: "2025-12-31", count: 0 },
+      { date: "2026-01-01", count: 0 },
+      { date: "2026-01-02", count: 0 },
+      { date: "2026-01-03", count: 0 },
+      { date: "2026-01-04", count: 0 },
+      { date: "2026-01-05", count: 0 },
+      { date: "2026-01-06", count: 3 },
+    ],
+  },
+  {
+    id: "/users/restart/eu/bg",
+    name: "Users Restart Bulgaria",
+    unit: "users",
+    data: [
+      { date: "2025-12-08", count: 340 },
+      { date: "2025-12-09", count: 512 },
+      { date: "2025-12-10", count: 420 },
+      { date: "2025-12-11", count: 380 },
+      { date: "2025-12-12", count: 610 },
+      { date: "2025-12-13", count: 450 },
+      { date: "2025-12-14", count: 390 },
+      { date: "2025-12-15", count: 720 },
+      { date: "2025-12-16", count: 680 },
+      { date: "2025-12-17", count: 810 },
+      { date: "2025-12-18", count: 760 },
+      { date: "2025-12-19", count: 900 },
+      { date: "2025-12-20", count: 850 },
+      { date: "2025-12-21", count: 640 },
+      { date: "2025-12-22", count: 710 },
+      { date: "2025-12-23", count: 780 },
+      { date: "2025-12-24", count: 500 },
+      { date: "2025-12-25", count: 420 },
+      { date: "2025-12-26", count: 560 },
+      { date: "2025-12-27", count: 600 },
+      { date: "2025-12-28", count: 590 },
+      { date: "2025-12-29", count: 720 },
+      { date: "2025-12-30", count: 760 },
+      { date: "2025-12-31", count: 830 },
+      { date: "2026-01-01", count: 690 },
+      { date: "2026-01-02", count: 740 },
+      { date: "2026-01-03", count: 810 },
+      { date: "2026-01-04", count: 880 },
+      { date: "2026-01-05", count: 920 },
+      { date: "2026-01-06", count: 10000 },
+    ],
+  },
+];
